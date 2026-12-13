@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de sopa de letras</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Generador de sopa de letras</h1>
+
+    <section class="card">
+      <h2>1. Escribí las palabras</h2>
+      <textarea id="palabras" rows="8"
+        placeholder="Una por línea o separadas por coma&#10;Ejemplo: casa, perro, sol, árbol"></textarea>
+      <p class="hint">Se ignoran espacios, tildes y signos. Cada palabra debe tener al menos 2 letras.</p>
+
+      <button id="generar" class="btn primary">Generar las 4 sopas</button>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <section id="resultado" class="card" hidden>
+      <div class="resultado-head">
+        <h2>Vista previa</h2>
+        <div class="acciones">
+          <label class="toggle">
+            <input type="checkbox" id="mostrarRespuestas"> Mostrar respuestas
+          </label>
+          <button id="descargar" class="btn primary" disabled>Descargar PDF (2 hojas)</button>
+        </div>
+      </div>
+
+      <div class="levels">
+        <label><span><input type="radio" name="nivel" value="0" checked> Nivel 1 · Fácil</span>
+          <small>10×10 · horizontal y vertical</small></label>
+        <label><span><input type="radio" name="nivel" value="1"> Nivel 2 · Medio</span>
+          <small>12×12 · + diagonales</small></label>
+        <label><span><input type="radio" name="nivel" value="2"> Nivel 3 · Difícil</span>
+          <small>15×15 · todas las direcciones</small></label>
+        <label><span><input type="radio" name="nivel" value="3"> Nivel 4 · Experto</span>
+          <small>18×18 · todas las direcciones</small></label>
+      </div>
+
+      <h2 id="titulo"></h2>
+      <div id="grilla" class="grilla"></div>
+
+      <h3>Palabras</h3>
+      <ul id="listaPalabras" class="lista"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6fb;
+  color: #1d2433;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 { text-align: center; margin-bottom: 24px; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+h3 { margin: 20px 0 8px; }
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+/* Niveles */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.levels label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px solid #dde3ef;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.levels label:has(input:checked) {
+  border-color: #4f6ef7;
+  background: #eef2ff;
+}
+
+.levels input { margin-right: 6px; }
+.levels small { color: #667085; }
+
+/* Textarea y mensajes */
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccd3e0;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.hint { font-size: 0.85rem; color: #667085; margin: 6px 0 16px; }
+
+.mensaje { min-height: 1.4em; margin: 12px 0 0; }
+.mensaje.error { color: #c0392b; }
+.mensaje.aviso { color: #b9770e; }
+.mensaje.ok { color: #1e8449; }
+
+/* Botones */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #e5e9f3;
+  color: #1d2433;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn.primary { background: #4f6ef7; color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Resultado en pantalla */
+.resultado-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.acciones { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.toggle { cursor: pointer; user-select: none; }
+
+.grilla {
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin: 16px auto;
+}
+
+.celda {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: clamp(11px, 2.4vw, 18px);
+  background: #fafbff;
+  border: 1px solid #dde3ef;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.celda.resaltada {
+  background: #ffd54f;
+  color: #b00000;
+  font-weight: 800;
+  border-color: #e0a800;
+}
+
+.lista {
+  columns: 3;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista li { padding: 3px 0; font-weight: 500; }
